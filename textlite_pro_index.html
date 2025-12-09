@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextLite Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="sidebar">
+    <h2>Files</h2>
+    <ul id="fileList"></ul>
+  </div>
+
+  <div id="main">
+    <div id="toolbar">
+      <button onclick="newFile()">New</button>
+      <button onclick="openFile()">Open</button>
+      <button onclick="saveFile()">Save</button>
+      <button onclick="saveAsFile()">Save As</button>
+
+      <select id="themeSelect" onchange="changeTheme()">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="dracula">Dracula</option>
+        <option value="monokai">Monokai</option>
+      </select>
+
+      <button onclick="toggleWrap()">Word Wrap</button>
+      <button onclick="toggleSidebar()">Toggle Sidebar</button>
+    </div>
+
+    <textarea id="editor" oninput="updateStatus()"></textarea>
+
+    <div id="status">
+      <span id="length">0 chars</span>
+      <span id="cursor">Ln 1, Col 1</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
